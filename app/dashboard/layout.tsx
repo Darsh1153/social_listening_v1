@@ -15,7 +15,6 @@ import {
   ChevronRight,
   Settings,
   MoreVertical,
-  Users,
   Monitor,
   Hash,
   Play,
@@ -30,12 +29,6 @@ interface DashboardLayoutProps {
 
 const navigationItems = [
   { id: "dashboard", label: "Dashboard", icon: BarChart3, path: "/dashboard" },
-  {
-    id: "analytics",
-    label: "Analytics & Dashboard",
-    icon: TrendingUp,
-    path: "/dashboard/analytics",
-  },
   {
     id: "news",
     label: "News Blog Monitoring",
@@ -55,6 +48,18 @@ const navigationItems = [
     path: "/dashboard/keywords",
   },
   {
+    id: "social-listening-finder",
+    label: "Social Listening Finder",
+    icon: Monitor,
+    path: "/dashboard/social-listening-finder",
+  },
+  {
+    id: "hashtag-finder",
+    label: "Hashtag Finder",
+    icon: Hash,
+    path: "/dashboard/hashtag-finder",
+  },
+  {
     id: "hashtag-tracker",
     label: "Hashtag Tracker",
     icon: Hash,
@@ -68,15 +73,9 @@ const navigationItems = [
   },
   {
     id: "social-listening",
-    label: "Social Listening",
+    label: "Social Listening Finder",
     icon: Monitor,
     path: "/dashboard/social-listening",
-  },
-  {
-    id: "social-analytics",
-    label: "Social Analytics",
-    icon: Users,
-    path: "/dashboard/social-analytics",
   },
   {
     id: "youtube-search",
@@ -95,6 +94,12 @@ const navigationItems = [
     label: "Insights APITube",
     icon: Lightbulb,
     path: "/dashboard/insights",
+  },
+  {
+    id: "test-features",
+    label: "Test Features",
+    icon: Settings,
+    path: "/dashboard/test-features",
   },
   {
     id: "profile",
