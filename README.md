@@ -101,3 +101,4 @@ The application includes a `users` table with the following structure:
 # reputraq
 # reputraq_app
 # social_listening
+# social_listening_v1
