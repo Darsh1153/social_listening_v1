@@ -4,6 +4,9 @@ import { users, keywords } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { collectAllData } from "@/services/dataPipeline";
 
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
+
 // Helper function to get user ID from request headers
 function getUserIdFromRequest(request: Request): number | null {
   const authHeader = request.headers.get("authorization");

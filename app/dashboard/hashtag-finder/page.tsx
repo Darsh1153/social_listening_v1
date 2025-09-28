@@ -29,7 +29,8 @@ import {
   Plus,
   ExternalLink,
   Copy,
-  Check
+  Check,
+  Sparkles
 } from 'lucide-react';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../lib/store';
@@ -398,12 +399,20 @@ export default function HashtagFinderPage() {
 
   return (
     <div className={styles.container}>
-      {/* Header */}
-      <div className={styles.header}>
-        <div className={styles.headerContent}>
-          <div className={styles.headerText}>
-            <h1>Hashtag Finder</h1>
-            <p>Discover trending hashtags and analyze their performance across platforms</p>
+      <div className={styles.card}>
+        {/* Header */}
+        <div className={styles.header}>
+          <div className={styles.titleSection}>
+            <div className={styles.titleIconWrapper}>
+              <Hash size={28} className={styles.titleIcon} />
+              <Sparkles size={16} className={styles.sparkleIcon} />
+            </div>
+            <div className={styles.titleContent}>
+              <h1 className={styles.title}>Hashtag Finder</h1>
+              <p className={styles.subtitle}>
+                Discover trending hashtags and analyze their performance across platforms
+              </p>
+            </div>
           </div>
           <div className={styles.headerActions}>
             <button 
@@ -419,39 +428,53 @@ export default function HashtagFinderPage() {
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Search Section */}
-      <div className={styles.searchSection}>
-        <div className={styles.searchContainer}>
-          <div className={styles.searchInput}>
-            <Hash className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Search hashtags..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-              className={styles.searchField}
-            />
-            <button 
-              className={styles.searchButton}
-              onClick={handleSearch}
-              disabled={isSearching || !searchQuery.trim()}
-            >
-              {isSearching ? (
-                <RefreshCw className={styles.spinner} />
-              ) : (
-                'Search'
-              )}
-            </button>
+        {/* Search Section */}
+        <div className={styles.searchSection}>
+          <div className={styles.searchForm}>
+            <div className={styles.formHeader}>
+              <div className={styles.formTitle}>
+                <Search size={20} className={styles.formIcon} />
+                <h3>Search Hashtags</h3>
+              </div>
+              <p className={styles.formDescription}>
+                Enter keywords or topics to discover relevant hashtags
+              </p>
+            </div>
+            
+            <div className={styles.searchInput}>
+              <div className={styles.inputWrapper}>
+                <Hash className={styles.inputIcon} />
+                <input
+                  type="text"
+                  placeholder="e.g., #AI, artificial intelligence, machine learning"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+                  className={styles.searchField}
+                />
+              </div>
+              <button 
+                className={styles.searchButton}
+                onClick={handleSearch}
+                disabled={isSearching || !searchQuery.trim()}
+              >
+                {isSearching ? (
+                  <RefreshCw className={styles.spinner} />
+                ) : (
+                  <>
+                    <Search size={18} className={styles.buttonIcon} />
+                    Search
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Filters */}
-        {showFilters && (
-          <div className={styles.filtersPanel}>
-            <div className={styles.filterGrid}>
+          {/* Filters */}
+          {showFilters && (
+            <div className={styles.filtersPanel}>
+              <div className={styles.filterGrid}>
               <div className={styles.filterGroup}>
                 <label>Platforms</label>
                 <div className={styles.checkboxGroup}>
@@ -572,57 +595,65 @@ export default function HashtagFinderPage() {
               >
                 Clear All
               </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Trending Hashtags */}
+        <div className={styles.trendingSection}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionTitle}>
+              <TrendingUp size={20} className={styles.sectionIcon} />
+              <h3>Trending Now</h3>
             </div>
           </div>
-        )}
-      </div>
-
-      {/* Trending Hashtags */}
-      <div className={styles.trendingSection}>
-        <h3>Trending Now</h3>
-        <div className={styles.trendingGrid}>
-          {trendingHashtags.map((trend, index) => (
-            <div key={index} className={styles.trendingCard}>
-              <div className={styles.trendingHeader}>
-                <Hash className={styles.hashtagIcon} />
-                <span className={styles.trendingHashtag}>{trend.hashtag}</span>
-                <div className={styles.trendingChange}>
-                  {getTrendIcon(trend.direction)}
-                  <span className={styles.changeValue}>{trend.change}%</span>
+          <div className={styles.trendingGrid}>
+            {trendingHashtags.map((trend, index) => (
+              <div key={index} className={styles.trendingCard}>
+                <div className={styles.trendingHeader}>
+                  <Hash className={styles.hashtagIcon} />
+                  <span className={styles.trendingHashtag}>{trend.hashtag}</span>
+                  <div className={styles.trendingChange}>
+                    {getTrendIcon(trend.direction)}
+                    <span className={styles.changeValue}>{trend.change}%</span>
+                  </div>
+                </div>
+                <div className={styles.trendingStats}>
+                  <span className={styles.trendingPeriod}>{trend.period}</span>
+                  <span className={styles.trendingConfidence}>
+                    {Math.round(trend.confidence * 100)}% confidence
+                  </span>
                 </div>
               </div>
-              <div className={styles.trendingStats}>
-                <span className={styles.trendingPeriod}>{trend.period}</span>
-                <span className={styles.trendingConfidence}>
-                  {Math.round(trend.confidence * 100)}% confidence
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Hashtag Metrics */}
-      <div className={styles.metricsSection}>
-        <div className={styles.sectionHeader}>
-          <h3>Hashtag Performance</h3>
-          <div className={styles.sectionActions}>
-            <select className={styles.sortSelect}>
-              <option value="engagement">Sort by Engagement</option>
-              <option value="mentions">Sort by Mentions</option>
-              <option value="trend">Sort by Trend</option>
-              <option value="reach">Sort by Reach</option>
-            </select>
+            ))}
           </div>
         </div>
 
-        <div className={styles.hashtagGrid}>
-          {hashtagMetrics.map((hashtag, index) => (
-            <div 
-              key={index} 
-              className={styles.hashtagCard}
-              onClick={() => handleHashtagSelect(hashtag)}
-            >
+        {/* Hashtag Metrics */}
+        <div className={styles.metricsSection}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionTitle}>
+              <BarChart3 size={20} className={styles.sectionIcon} />
+              <h3>Hashtag Performance</h3>
+            </div>
+            <div className={styles.sectionActions}>
+              <select className={styles.sortSelect}>
+                <option value="engagement">Sort by Engagement</option>
+                <option value="mentions">Sort by Mentions</option>
+                <option value="trend">Sort by Trend</option>
+                <option value="reach">Sort by Reach</option>
+              </select>
+            </div>
+          </div>
+
+          <div className={styles.hashtagGrid}>
+            {hashtagMetrics.map((hashtag, index) => (
+              <div 
+                key={index} 
+                className={styles.hashtagCard}
+                onClick={() => handleHashtagSelect(hashtag)}
+              >
               <div className={styles.hashtagHeader}>
                 <div className={styles.hashtagInfo}>
                   <Hash className={styles.hashtagIcon} />
@@ -732,25 +763,25 @@ export default function HashtagFinderPage() {
                     <BarChart3 />
                   </button>
                 </div>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
 
-      {/* Selected Hashtag Details */}
-      {selectedHashtag && (
-        <div className={styles.detailModal}>
-          <div className={styles.modalContent}>
-            <div className={styles.modalHeader}>
-              <h3>{selectedHashtag.hashtag} Details</h3>
-              <button 
-                className={styles.closeButton}
-                onClick={() => setSelectedHashtag(null)}
-              >
-                ×
-              </button>
-            </div>
+        {/* Selected Hashtag Details */}
+        {selectedHashtag && (
+          <div className={styles.detailModal}>
+            <div className={styles.modalContent}>
+              <div className={styles.modalHeader}>
+                <h3>{selectedHashtag.hashtag} Details</h3>
+                <button 
+                  className={styles.closeButton}
+                  onClick={() => setSelectedHashtag(null)}
+                >
+                  ×
+                </button>
+              </div>
             
             <div className={styles.detailContent}>
               <div className={styles.detailMetrics}>
@@ -806,19 +837,20 @@ export default function HashtagFinderPage() {
                   </div>
                 </div>
               </div>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Empty State */}
-      {hashtagMetrics.length === 0 && !isSearching && (
-        <div className={styles.emptyState}>
-          <Hash className={styles.emptyIcon} />
-          <h3>No Hashtags Found</h3>
-          <p>Try adjusting your search criteria or filters to find relevant hashtags</p>
-        </div>
-      )}
+        {/* Empty State */}
+        {hashtagMetrics.length === 0 && !isSearching && (
+          <div className={styles.emptyState}>
+            <Hash className={styles.emptyIcon} />
+            <h3>No Hashtags Found</h3>
+            <p>Try adjusting your search criteria or filters to find relevant hashtags</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

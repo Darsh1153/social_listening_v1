@@ -30,7 +30,8 @@ import {
   AlertCircle,
   CheckCircle,
   XCircle,
-  ExternalLink
+  ExternalLink,
+  Sparkles
 } from 'lucide-react';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../../lib/store';
@@ -449,12 +450,20 @@ export default function SocialListeningFinderPage() {
 
   return (
     <div className={styles.container}>
-      {/* Header */}
-      <div className={styles.header}>
-        <div className={styles.headerContent}>
-          <div className={styles.headerText}>
-            <h1>Social Listening Finder</h1>
-            <p>Monitor and analyze social media conversations across all platforms</p>
+      <div className={styles.card}>
+        {/* Header */}
+        <div className={styles.header}>
+          <div className={styles.titleSection}>
+            <div className={styles.titleIconWrapper}>
+              <Search size={28} className={styles.titleIcon} />
+              <Sparkles size={16} className={styles.sparkleIcon} />
+            </div>
+            <div className={styles.titleContent}>
+              <h1 className={styles.title}>Social Listening Finder</h1>
+              <p className={styles.subtitle}>
+                Monitor and analyze social media conversations across all platforms
+              </p>
+            </div>
           </div>
           <div className={styles.headerActions}>
             <button 
@@ -470,39 +479,53 @@ export default function SocialListeningFinderPage() {
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Search Section */}
-      <div className={styles.searchSection}>
-        <div className={styles.searchContainer}>
-          <div className={styles.searchInput}>
-            <Search className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Search keywords, hashtags, or mentions..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-              className={styles.searchField}
-            />
-            <button 
-              className={styles.searchButton}
-              onClick={handleSearch}
-              disabled={isSearching || !searchQuery.trim()}
-            >
-              {isSearching ? (
-                <RefreshCw className={styles.spinner} />
-              ) : (
-                'Search'
-              )}
-            </button>
+        {/* Search Section */}
+        <div className={styles.searchSection}>
+          <div className={styles.searchForm}>
+            <div className={styles.formHeader}>
+              <div className={styles.formTitle}>
+                <Target size={20} className={styles.formIcon} />
+                <h3>Search Social Media</h3>
+              </div>
+              <p className={styles.formDescription}>
+                Enter keywords, hashtags, or mentions to discover conversations
+              </p>
+            </div>
+            
+            <div className={styles.searchInput}>
+              <div className={styles.inputWrapper}>
+                <Search className={styles.inputIcon} />
+                <input
+                  type="text"
+                  placeholder="e.g., #yourbrand, competitor analysis, industry trends"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+                  className={styles.searchField}
+                />
+              </div>
+              <button 
+                className={styles.searchButton}
+                onClick={handleSearch}
+                disabled={isSearching || !searchQuery.trim()}
+              >
+                {isSearching ? (
+                  <RefreshCw className={styles.spinner} />
+                ) : (
+                  <>
+                    <Search size={18} className={styles.buttonIcon} />
+                    Search
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Filters */}
-        {showFilters && (
-          <div className={styles.filtersPanel}>
-            <div className={styles.filterGrid}>
+          {/* Filters */}
+          {showFilters && (
+            <div className={styles.filtersPanel}>
+              <div className={styles.filterGrid}>
               <div className={styles.filterGroup}>
                 <label>Platforms</label>
                 <div className={styles.checkboxGroup}>
@@ -604,75 +627,83 @@ export default function SocialListeningFinderPage() {
                   <span>Viral Content Only</span>
                 </label>
               </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Search History */}
+        {searchHistory.length > 0 && (
+          <div className={styles.historySection}>
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionTitle}>
+                <Clock size={20} className={styles.sectionIcon} />
+                <h3>Recent Searches</h3>
+              </div>
+            </div>
+            <div className={styles.historyGrid}>
+              {searchHistory.slice(0, 5).map((result, index) => (
+                <div key={index} className={styles.historyCard}>
+                  <div className={styles.historyHeader}>
+                    <h4>{result.keyword}</h4>
+                    <span className={styles.historyTime}>
+                      {formatTimeAgo(result.lastUpdated)}
+                    </span>
+                  </div>
+                  <div className={styles.historyStats}>
+                    <div className={styles.historyStat}>
+                      <MessageCircle />
+                      <span>{result.totalContent} posts</span>
+                    </div>
+                    <div className={styles.historyStat}>
+                      <Heart />
+                      <span>{formatNumber(result.totalEngagement)} engagement</span>
+                    </div>
+                    <div className={styles.historyStat}>
+                      <Globe />
+                      <span>{result.platforms.length} platforms</span>
+                    </div>
+                  </div>
+                  <div className={styles.historyHashtags}>
+                    {result.topHashtags.slice(0, 3).map(hashtag => (
+                      <span key={hashtag} className={styles.hashtagTag}>
+                        {hashtag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         )}
-      </div>
 
-      {/* Search History */}
-      {searchHistory.length > 0 && (
-        <div className={styles.historySection}>
-          <h3>Recent Searches</h3>
-          <div className={styles.historyGrid}>
-            {searchHistory.slice(0, 5).map((result, index) => (
-              <div key={index} className={styles.historyCard}>
-                <div className={styles.historyHeader}>
-                  <h4>{result.keyword}</h4>
-                  <span className={styles.historyTime}>
-                    {formatTimeAgo(result.lastUpdated)}
-                  </span>
+        {/* Results */}
+        {searchResults.length > 0 && (
+          <>
+            {/* Analytics Charts */}
+            <SocialListeningCharts
+              content={searchResults}
+              hashtags={hashtagMetrics}
+              platforms={platformMetrics}
+              loading={isSearching}
+              onRefresh={handleSearch}
+            />
+
+            {/* Content List */}
+            <div className={styles.resultsSection}>
+              <div className={styles.resultsHeader}>
+                <div className={styles.sectionTitle}>
+                  <BarChart3 size={20} className={styles.sectionIcon} />
+                  <h3>Content Results ({searchResults.length})</h3>
                 </div>
-                <div className={styles.historyStats}>
-                  <div className={styles.historyStat}>
-                    <MessageCircle />
-                    <span>{result.totalContent} posts</span>
-                  </div>
-                  <div className={styles.historyStat}>
-                    <Heart />
-                    <span>{formatNumber(result.totalEngagement)} engagement</span>
-                  </div>
-                  <div className={styles.historyStat}>
-                    <Globe />
-                    <span>{result.platforms.length} platforms</span>
-                  </div>
-                </div>
-                <div className={styles.historyHashtags}>
-                  {result.topHashtags.slice(0, 3).map(hashtag => (
-                    <span key={hashtag} className={styles.hashtagTag}>
-                      {hashtag}
-                    </span>
-                  ))}
+                <div className={styles.resultsActions}>
+                  <select className={styles.sortSelect}>
+                    <option value="date">Sort by Date</option>
+                    <option value="engagement">Sort by Engagement</option>
+                    <option value="platform">Sort by Platform</option>
+                  </select>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Results */}
-      {searchResults.length > 0 && (
-        <>
-          {/* Analytics Charts */}
-          <SocialListeningCharts
-            content={searchResults}
-            hashtags={hashtagMetrics}
-            platforms={platformMetrics}
-            loading={isSearching}
-            onRefresh={handleSearch}
-          />
-
-          {/* Content List */}
-          <div className={styles.resultsSection}>
-            <div className={styles.resultsHeader}>
-              <h3>Content Results ({searchResults.length})</h3>
-              <div className={styles.resultsActions}>
-                <select className={styles.sortSelect}>
-                  <option value="date">Sort by Date</option>
-                  <option value="engagement">Sort by Engagement</option>
-                  <option value="platform">Sort by Platform</option>
-                </select>
-              </div>
-            </div>
 
             <div className={styles.contentGrid}>
               {searchResults.map((item) => (
@@ -775,27 +806,28 @@ export default function SocialListeningFinderPage() {
                   </div>
                 </div>
               ))}
+              </div>
             </div>
-          </div>
-        </>
-      )}
+          </>
+        )}
 
-      {/* Empty State */}
-      {searchResults.length === 0 && !isSearching && (
-        <div className={styles.emptyState}>
-          <Search className={styles.emptyIcon} />
-          <h3>Start Your Social Listening Journey</h3>
-          <p>Enter keywords, hashtags, or mentions to discover what people are saying about your brand</p>
-          <div className={styles.emptySuggestions}>
-            <span>Try searching for:</span>
-            <div className={styles.suggestionTags}>
-              <button className={styles.suggestionTag}>#yourbrand</button>
-              <button className={styles.suggestionTag}>competitor analysis</button>
-              <button className={styles.suggestionTag}>industry trends</button>
+        {/* Empty State */}
+        {searchResults.length === 0 && !isSearching && (
+          <div className={styles.emptyState}>
+            <Search className={styles.emptyIcon} />
+            <h3>Start Your Social Listening Journey</h3>
+            <p>Enter keywords, hashtags, or mentions to discover what people are saying about your brand</p>
+            <div className={styles.emptySuggestions}>
+              <span>Try searching for:</span>
+              <div className={styles.suggestionTags}>
+                <button className={styles.suggestionTag}>#yourbrand</button>
+                <button className={styles.suggestionTag}>competitor analysis</button>
+                <button className={styles.suggestionTag}>industry trends</button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

@@ -3,6 +3,9 @@ import { db } from '@/lib/db';
 import { users, newsArticles, socialPosts, keywords } from '@/lib/db/schema';
 import { eq, desc, and } from 'drizzle-orm';
 
+// Force dynamic rendering
+export const dynamic = 'force-dynamic';
+
 const GEMINI_API_KEY = 'AIzaSyCwrKeSW9CCbhodXfG6waFQXnScqDiZD4s';
 const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
 
